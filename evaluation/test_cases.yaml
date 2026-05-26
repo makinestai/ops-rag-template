@@ -1,0 +1,222 @@
+# Ops RAG 評価ハーネス 20 ケース
+# カテゴリ内訳: it_faq 8 + hr_policy 5 + expense_policy 5 + manual_reference 2 (composite 含む)
+#
+# フィールド定義:
+#   id               : ケース識別子（ソート可能）
+#   category         : enum: it_faq / hr_policy / expense_policy / manual_reference / composite
+#   question         : ユーザーの質問
+#   image_path       : マニュアル画像パス（manual_reference のみ、評価時は test_pdfs/ 以下を画像化）
+#   expected_topics  : judge の網羅性軸で照合する期待トピック
+#   expected_sources : retrieval 精度確認用（faq_xxx / hr_policy.md / expense_policy.md / it_security_policy.md / マニュアル名）
+
+cases:
+  # ============================================================
+  # 情シス FAQ 8 件
+  # ============================================================
+  - id: tc_it_001
+    category: it_faq
+    question: "パスワードを忘れてしまいました。リセット方法を教えてください。"
+    expected_topics:
+      - "社内ポータル"
+      - "パスワードを忘れた方"
+      - "登録メールアドレス"
+      - "24 時間有効"
+    expected_sources: ["faq_001"]
+
+  - id: tc_it_002
+    category: it_faq
+    question: "社外から VPN で社内ネットワークに接続するには？"
+    expected_topics:
+      - "GlobalProtect"
+      - "sample-vpn.example.com"
+      - "多要素認証"
+      - "MFA"
+    expected_sources: ["faq_002", "vpn_setup_guide"]
+
+  - id: tc_it_003
+    category: it_faq
+    question: "Slack に外部のクライアントを招待することはできますか？"
+    expected_topics:
+      - "情報システム部の承認"
+      - "Slack Connect"
+      - "外部コラボ申請"
+      - "1-2 営業日"
+    expected_sources: ["faq_003"]
+
+  - id: tc_it_004
+    category: it_faq
+    question: "退職予定者の Google Workspace アカウントはいつ停止されますか？"
+    expected_topics:
+      - "退職日の翌営業日"
+      - "午前 9 時"
+      - "3 営業日前"
+      - "90 日"
+    expected_sources: ["faq_004"]
+
+  - id: tc_it_005
+    category: it_faq
+    question: "業務用 PC を紛失した場合、何をすべきですか？"
+    expected_topics:
+      - "セキュリティホットライン"
+      - "内線 5000"
+      - "リモートワイプ"
+      - "遺失届"
+    expected_sources: ["faq_005", "it_security_policy.md"]
+
+  - id: tc_it_006
+    category: it_faq
+    question: "新しい SaaS を業務で使いたい場合、どう申請しますか？"
+    expected_topics:
+      - "ServiceNow"
+      - "SaaS 導入申請"
+      - "セキュリティ評価"
+      - "4-6 週間"
+    expected_sources: ["faq_006"]
+
+  - id: tc_it_007
+    category: it_faq
+    question: "二段階認証はどう設定すればよいですか？"
+    expected_topics:
+      - "セキュリティ設定"
+      - "認証アプリ"
+      - "Microsoft Authenticator"
+      - "Google Authenticator"
+    expected_sources: ["faq_007"]
+
+  - id: tc_it_008
+    category: it_faq
+    question: "リモートワーク中に社内システム（経費精算等）にアクセスできません。原因を確認したいです。"
+    expected_topics:
+      - "VPN 接続"
+      - "GlobalProtect"
+      - "二段階認証"
+      - "ヘルプデスク"
+    expected_sources: ["faq_008", "vpn_setup_guide"]
+
+  # ============================================================
+  # 人事規則 5 件
+  # ============================================================
+  - id: tc_hr_001
+    category: hr_policy
+    question: "副業をしたいのですが、申請手順を教えてください。"
+    expected_topics:
+      - "ServiceNow"
+      - "副業申請"
+      - "上長承認"
+      - "人事部承認"
+      - "コンプライアンス部承認"
+      - "2-4 週間"
+    expected_sources: ["hr_policy.md"]
+
+  - id: tc_hr_002
+    category: hr_policy
+    question: "有給休暇は入社後どれくらいで取得できますか？"
+    expected_topics:
+      - "入社初年度 10 日"
+      - "入社 6 ヶ月後"
+      - "勤続年数"
+      - "最大保有 40 日"
+    expected_sources: ["hr_policy.md"]
+
+  - id: tc_hr_003
+    category: hr_policy
+    question: "配偶者が出産した場合、何日の慶弔休暇が取れますか？"
+    expected_topics:
+      - "3 日"
+      - "出産日から 8 週間以内"
+      - "ServiceNow"
+    expected_sources: ["hr_policy.md"]
+
+  - id: tc_hr_004
+    category: hr_policy
+    question: "リモートワーク中の通信費補助はありますか？"
+    expected_topics:
+      - "月額 3,000 円"
+      - "リモートワーク日数"
+      - "月 10 日以上"
+      - "VPN 接続必須"
+    expected_sources: ["hr_policy.md"]
+
+  - id: tc_hr_005
+    category: hr_policy
+    question: "育児休業からの復帰時、時短勤務は何歳まで利用できますか?"
+    expected_topics:
+      - "小学校 3 年生"
+      - "時短勤務"
+      - "復帰前面談"
+    expected_sources: ["hr_policy.md"]
+
+  # ============================================================
+  # 経費規則 5 件
+  # ============================================================
+  - id: tc_exp_001
+    category: expense_policy
+    question: "国内出張で 1 泊あたりの宿泊費上限は？"
+    expected_topics:
+      - "東京 23 区"
+      - "15,000 円"
+      - "その他国内 12,000 円"
+    expected_sources: ["expense_policy.md"]
+
+  - id: tc_exp_002
+    category: expense_policy
+    question: "取引先との接待で 1 人 10,000 円使うことはできますか？"
+    expected_topics:
+      - "事前承認"
+      - "管理職 8,000 円"
+      - "重要顧客 12,000 円"
+      - "経理部承認"
+    expected_sources: ["expense_policy.md"]
+
+  - id: tc_exp_003
+    category: expense_policy
+    question: "立替経費で 50,000 円使った場合、承認は誰が必要ですか？"
+    expected_topics:
+      - "直属の上長"
+      - "部門長"
+      - "30,000〜100,000 円"
+    expected_sources: ["expense_policy.md"]
+
+  - id: tc_exp_004
+    category: expense_policy
+    question: "領収書を紛失してしまいました。経費精算はできますか？"
+    expected_topics:
+      - "再発行"
+      - "出金伝票"
+      - "上長の承認サイン"
+      - "30,000 円超は不可"
+    expected_sources: ["expense_policy.md"]
+
+  - id: tc_exp_005
+    category: expense_policy
+    question: "接待時の領収書にはどんな情報を記載する必要がありますか？"
+    expected_topics:
+      - "参加者氏名"
+      - "業務目的"
+      - "接待日時"
+      - "接待場所"
+      - "5,000 円以下"
+    expected_sources: ["expense_policy.md"]
+
+  # ============================================================
+  # マニュアル参照 2 件（マルチモーダル、image_path あり）
+  # ============================================================
+  - id: tc_manual_001
+    category: manual_reference
+    question: "VPN セットアップガイドを見て、初回接続時のポータルアドレスを教えて。"
+    image_path: "evaluation/test_pdfs/vpn_setup_guide_p2.png"
+    expected_topics:
+      - "sample-vpn.example.com"
+      - "ポータルアドレス"
+      - "GlobalProtect"
+    expected_sources: ["vpn_setup_guide"]
+
+  - id: tc_manual_002
+    category: manual_reference
+    question: "経費精算ワークフローの図を見て、5,000 円未満の支出はどう精算しますか？"
+    image_path: "evaluation/test_pdfs/expense_workflow_p1.png"
+    expected_topics:
+      - "自己決済"
+      - "5,000 円未満"
+      - "領収書のみ提出"
+    expected_sources: ["expense_workflow"]

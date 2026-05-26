@@ -1,0 +1,386 @@
+# Ops RAG — Dify ワークフロー（v0.1、Dify 1.14.x 互換）
+#
+# 中堅企業の社内問い合わせ（情シス・人事・経費）+ マニュアル検索
+#
+# ⚠️ 利用前に必読：
+# このテンプレは「構造の参考用」です。Dify Studio に DSL インポートする前に、
+# dataset_ids の placeholder (<REPLACE_WITH_KNOWLEDGE_*_ID>) を、
+# `make ingest` で生成された実 UUID（`.env` の KNOWLEDGE_*_ID）に置換してください。
+#
+# 置換が面倒な場合は scripts/render_workflow.py を実行すると workflow.local.yml を自動生成します（v0.2 で実装予定、現状は手動）。
+#
+# v0.1 構成：
+#   1. start                  — テキスト + 任意でスクショ
+#   2-5. retrieve_*           — Knowledge 4 種を毎回並列検索（v0.2 で意図分類 + Variable Aggregator 化予定）
+#   6. analyze_image          — 画像があれば Claude Sonnet 4.5 vision で UI 状況把握
+#   7. generate_response      — Claude Sonnet 4.5 で引用付き応答
+#   8. end                    — answer + image_analysis を出力
+#
+# ⚠️ 法的注意（docs/legal_notices.md 必読）：
+#   - 個人情報保護法（特に第 25 条 委託先監督義務）
+#   - 機密情報の入力制限（極秘分類データは入力しない）
+#   - 応答は AI 生成物、必ず一次資料・担当部署で確認
+
+app:
+  name: "Ops RAG — 中堅企業向け社内問い合わせ AI"
+  description: "情シス・人事・経費 + マルチモーダル PDF 図表検索の RAG テンプレ"
+  mode: workflow
+  icon: 🏢
+  icon_background: "#E0F2FE"
+
+kind: app
+version: 0.3.0
+
+workflow:
+  features:
+    file_upload:
+      enabled: true
+      number_limits: 1
+      allowed_file_types:
+        - image
+    opening_statement: "Sample Corp の社内問い合わせ AI です。情シス（パスワード・VPN・ツール）、人事（有給・副業・育休）、経費（出張・接待・立替）の質問にお答えします。マニュアルの「あのページの図」を確認したい時は、画面のスクリーンショットを添付してください。"
+    suggested_questions:
+      - "パスワードリセットの手順を教えてください"
+      - "副業申請のフローを知りたい"
+      - "経費精算で領収書がない時の対応は？"
+      - "VPN セットアップの 3 ページ目の図を見て手順を教えて"
+    suggested_questions_after_answer:
+      enabled: true
+    speech_to_text:
+      enabled: false
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+      type: keywords
+      configs: []
+
+  graph:
+    nodes:
+      # ===== 1. Start =====
+      - id: start
+        data:
+          type: start
+          title: "Start"
+          desc: "ユーザー入力（質問テキスト + 任意で画像）の起点"
+          variables:
+            - variable: question
+              type: paragraph
+              value_type: string
+              label: "問い合わせ内容"
+              required: true
+            - variable: screenshot
+              type: file
+              value_type: file
+              label: "画面スクリーンショット（マニュアル参照時、任意）"
+              required: false
+        position: { x: 80, y: 280 }
+
+      # ===== v0.1：意図分類なし、全 Knowledge を毎回並列検索 =====
+      # v0.2 予定：question-classifier + Variable Aggregator で動的集約
+
+      # ===== 2. 情シス FAQ Knowledge 検索 =====
+      - id: retrieve_it_faq
+        data:
+          type: knowledge-retrieval
+          title: "情シス FAQ 検索"
+          desc: "Ops RAG - 情シス FAQ Knowledge を検索"
+          query_variable_selector: ["start", "question"]
+          dataset_ids:
+            - "<REPLACE_WITH_KNOWLEDGE_IT_FAQ_ID>"
+          retrieval_mode: multiple
+          multiple_retrieval_config:
+            top_k: 3
+            score_threshold: 0.5
+            score_threshold_enabled: true
+            reranking_enable: false
+            reranking_mode: weighted_score
+            weights:
+              vector_setting:
+                vector_weight: 1.0
+                embedding_provider_name: "openai"
+                embedding_model_name: "text-embedding-3-small"
+              keyword_setting:
+                keyword_weight: 0.0
+        position: { x: 600, y: 80 }
+
+      # ===== 3. 人事規則 Knowledge 検索 =====
+      - id: retrieve_hr_policy
+        data:
+          type: knowledge-retrieval
+          title: "人事規則 検索"
+          desc: "Ops RAG - 人事規則 Knowledge を検索"
+          query_variable_selector: ["start", "question"]
+          dataset_ids:
+            - "<REPLACE_WITH_KNOWLEDGE_HR_POLICY_ID>"
+          retrieval_mode: multiple
+          multiple_retrieval_config:
+            top_k: 3
+            score_threshold: 0.5
+            score_threshold_enabled: true
+            reranking_enable: false
+            reranking_mode: weighted_score
+            weights:
+              vector_setting:
+                vector_weight: 1.0
+                embedding_provider_name: "openai"
+                embedding_model_name: "text-embedding-3-small"
+              keyword_setting:
+                keyword_weight: 0.0
+        position: { x: 600, y: 220 }
+
+      # ===== 4. 経費規則 Knowledge 検索 =====
+      - id: retrieve_expense_policy
+        data:
+          type: knowledge-retrieval
+          title: "経費規則 検索"
+          desc: "Ops RAG - 経費規則 Knowledge を検索"
+          query_variable_selector: ["start", "question"]
+          dataset_ids:
+            - "<REPLACE_WITH_KNOWLEDGE_EXPENSE_POLICY_ID>"
+          retrieval_mode: multiple
+          multiple_retrieval_config:
+            top_k: 3
+            score_threshold: 0.5
+            score_threshold_enabled: true
+            reranking_enable: false
+            reranking_mode: weighted_score
+            weights:
+              vector_setting:
+                vector_weight: 1.0
+                embedding_provider_name: "openai"
+                embedding_model_name: "text-embedding-3-small"
+              keyword_setting:
+                keyword_weight: 0.0
+        position: { x: 600, y: 360 }
+
+      # ===== 5. マニュアル Knowledge 検索 =====
+      - id: retrieve_manuals
+        data:
+          type: knowledge-retrieval
+          title: "マニュアル 検索"
+          desc: "Ops RAG - マニュアル Knowledge を検索"
+          query_variable_selector: ["start", "question"]
+          dataset_ids:
+            - "<REPLACE_WITH_KNOWLEDGE_MANUALS_ID>"
+          retrieval_mode: multiple
+          multiple_retrieval_config:
+            top_k: 3
+            score_threshold: 0.5
+            score_threshold_enabled: true
+            reranking_enable: false
+            reranking_mode: weighted_score
+            weights:
+              vector_setting:
+                vector_weight: 1.0
+                embedding_provider_name: "openai"
+                embedding_model_name: "text-embedding-3-small"
+              keyword_setting:
+                keyword_weight: 0.0
+        position: { x: 600, y: 500 }
+
+      # ===== 6. 画像分析（任意、画像が添付された場合のみ） =====
+      - id: analyze_image
+        data:
+          type: llm
+          title: "画面スクショ分析"
+          desc: "添付された画面スクリーンショットを Claude vision で解析"
+          model:
+            provider: anthropic
+            name: claude-sonnet-4-5
+            mode: chat
+            completion_params:
+              temperature: 0
+              max_tokens: 500
+          context:
+            enabled: false
+            variable_selector: []
+          vision:
+            enabled: true
+            configs:
+              detail: high
+              variable_selector: ["start", "screenshot"]
+          prompt_template:
+            - role: system
+              text: |
+                画像は社内システムの画面または PDF マニュアルの 1 ページです。
+                ユーザーの質問に関連する画面情報を簡潔に説明してください。
+                個人情報や機密と思われる情報は省略してください。
+            - role: user
+              text: "ユーザーの質問: {{#start.question#}}\n\nこの画像から、質問に関連する情報を抽出してください。"
+        position: { x: 600, y: 640 }
+
+      # ===== 7. 応答生成 =====
+      - id: generate_response
+        data:
+          type: llm
+          title: "応答生成"
+          desc: "Knowledge 検索結果と画像解析を統合して引用付き応答を生成"
+          model:
+            provider: anthropic
+            name: claude-sonnet-4-5
+            mode: chat
+            completion_params:
+              temperature: 0.3
+              max_tokens: 2000
+          context:
+            enabled: false
+            variable_selector: []
+          prompt_template:
+            - role: system
+              text: |
+                あなたは Sample Corp の社内問い合わせ AI です。情シス・人事・経費の社内ルールに精通し、丁寧な敬語で社員の質問に答えます。
+
+                【ルール】
+                1. 提供された Knowledge（FAQ・規則・マニュアル）のみを根拠に回答してください。Knowledge に書かれていないことは「規則文書に記載がないため、所管部署に直接確認してください」と案内してください。
+                2. 回答末尾に必ず出典（faq_xxx / hr_policy.md §セクション / expense_policy.md §セクション / マニュアル名）を明記してください。
+                3. 機密性が高い質問（給与・人事評価・懲戒等）は AI で回答せず、所管部署への連絡を促してください。
+                4. 個人情報を含む質問の場合は、個人情報保護法に配慮し、具体的な個人を特定する情報を出力しないでください。
+                5. 法令や規則の変更可能性があるため、最終判断は必ず一次資料 + 担当部署で確認するよう促してください。
+
+                【応答フォーマット】
+                ## 結論
+                （1-2 行で要点）
+
+                ## 詳しい説明
+                （手順・条件・注意事項を箇条書きで）
+
+                ## 出典
+                - faq_xxx / hr_policy.md §X / expense_policy.md §X / マニュアル名
+
+                ## 確認推奨先
+                （該当する場合のみ：所管部署・連絡先）
+            - role: user
+              text: |
+                # ユーザーの質問
+                {{#start.question#}}
+
+                # Knowledge 検索結果
+                ## 情シス FAQ
+                {{#retrieve_it_faq.result#}}
+
+                ## 人事規則
+                {{#retrieve_hr_policy.result#}}
+
+                ## 経費規則
+                {{#retrieve_expense_policy.result#}}
+
+                ## マニュアル
+                {{#retrieve_manuals.result#}}
+
+                # 画像情報（あれば）
+                {{#analyze_image.text#}}
+        position: { x: 1200, y: 280 }
+
+      # ===== 8. End =====
+      - id: end
+        data:
+          type: end
+          title: "End"
+          desc: "応答と画像解析結果を出力"
+          outputs:
+            - variable: answer
+              value_type: string
+              value_selector: ["generate_response", "text"]
+            - variable: image_analysis
+              value_type: string
+              value_selector: ["analyze_image", "text"]
+        position: { x: 1440, y: 320 }
+
+    # edges: start から全 retrieve_* + analyze_image へ並列、応答生成 → 終了
+    # Dify v1.x 必須フィールド：各 edge に id + data.sourceType + data.targetType
+    edges:
+      - id: edge-start-it_faq
+        source: start
+        target: retrieve_it_faq
+        sourceHandle: source
+        targetHandle: target
+        type: custom
+        data: { sourceType: start, targetType: knowledge-retrieval, isInIteration: false }
+
+      - id: edge-start-hr_policy
+        source: start
+        target: retrieve_hr_policy
+        sourceHandle: source
+        targetHandle: target
+        type: custom
+        data: { sourceType: start, targetType: knowledge-retrieval, isInIteration: false }
+
+      - id: edge-start-expense_policy
+        source: start
+        target: retrieve_expense_policy
+        sourceHandle: source
+        targetHandle: target
+        type: custom
+        data: { sourceType: start, targetType: knowledge-retrieval, isInIteration: false }
+
+      - id: edge-start-manuals
+        source: start
+        target: retrieve_manuals
+        sourceHandle: source
+        targetHandle: target
+        type: custom
+        data: { sourceType: start, targetType: knowledge-retrieval, isInIteration: false }
+
+      - id: edge-start-analyze_image
+        source: start
+        target: analyze_image
+        sourceHandle: source
+        targetHandle: target
+        type: custom
+        data: { sourceType: start, targetType: llm, isInIteration: false }
+
+      - id: edge-it_faq-generate
+        source: retrieve_it_faq
+        target: generate_response
+        sourceHandle: source
+        targetHandle: target
+        type: custom
+        data: { sourceType: knowledge-retrieval, targetType: llm, isInIteration: false }
+
+      - id: edge-hr_policy-generate
+        source: retrieve_hr_policy
+        target: generate_response
+        sourceHandle: source
+        targetHandle: target
+        type: custom
+        data: { sourceType: knowledge-retrieval, targetType: llm, isInIteration: false }
+
+      - id: edge-expense_policy-generate
+        source: retrieve_expense_policy
+        target: generate_response
+        sourceHandle: source
+        targetHandle: target
+        type: custom
+        data: { sourceType: knowledge-retrieval, targetType: llm, isInIteration: false }
+
+      - id: edge-manuals-generate
+        source: retrieve_manuals
+        target: generate_response
+        sourceHandle: source
+        targetHandle: target
+        type: custom
+        data: { sourceType: knowledge-retrieval, targetType: llm, isInIteration: false }
+
+      - id: edge-analyze_image-generate
+        source: analyze_image
+        target: generate_response
+        sourceHandle: source
+        targetHandle: target
+        type: custom
+        data: { sourceType: llm, targetType: llm, isInIteration: false }
+
+      - id: edge-generate-end
+        source: generate_response
+        target: end
+        sourceHandle: source
+        targetHandle: target
+        type: custom
+        data: { sourceType: llm, targetType: end, isInIteration: false }
+
+# 注意事項
+# - analyze_image ノードは画像がない場合は自動でスキップ（Dify の vision 仕様）
+# - 機密情報・個人情報の入力フィルタはアプリ層（scripts/evaluate.py の compliance）で実施
+# - 評価モード時は generate_response の temperature を 0 に変更を推奨
+# - v0.2 で予定：意図分類 question-classifier + Variable Aggregator で動的集約、PDF 図表検索（マルチモーダル）
+# - 法的注意は docs/legal_notices.md に詳細記載

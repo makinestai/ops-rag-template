@@ -1,0 +1,86 @@
+# Ops RAG — Dify Knowledge 設定
+#
+# scripts/ingest.py が参照する設定ファイル
+# 4 つの Knowledge base に対応するチャンク戦略と Embedding 設定
+
+knowledge_bases:
+  - name: "Ops RAG - 情シス FAQ"
+    description: "Sample Corp の情シス FAQ（パスワード・VPN・アカウント等）"
+    data_path: "data/sample_faqs.jsonl"
+    data_format: "jsonl"
+    indexing_technique: "high_quality"
+    embedding_model:
+      provider: "openai"
+      name: "text-embedding-3-small"
+    chunk_settings:
+      mode: "automatic"
+      max_tokens: 500
+      overlap_tokens: 50
+
+  - name: "Ops RAG - 人事規則"
+    description: "Sample Corp の人事規則（有給・副業・育休等）"
+    data_path: "data/sample_policies/hr_policy.md"
+    data_format: "markdown"
+    indexing_technique: "high_quality"
+    embedding_model:
+      provider: "openai"
+      name: "text-embedding-3-small"
+    chunk_settings:
+      mode: "automatic"
+      max_tokens: 800
+      overlap_tokens: 100
+      separators: ["\n## ", "\n### ", "\n"]
+
+  - name: "Ops RAG - 経費規則"
+    description: "Sample Corp の経費規則（出張・接待・立替等）"
+    data_path: "data/sample_policies/expense_policy.md"
+    data_format: "markdown"
+    indexing_technique: "high_quality"
+    embedding_model:
+      provider: "openai"
+      name: "text-embedding-3-small"
+    chunk_settings:
+      mode: "automatic"
+      max_tokens: 800
+      overlap_tokens: 100
+      separators: ["\n## ", "\n### ", "\n"]
+
+  - name: "Ops RAG - 情シスセキュリティ規則"
+    description: "Sample Corp の情シスセキュリティ規則（パスワード・データ取扱等）"
+    data_path: "data/sample_policies/it_security_policy.md"
+    data_format: "markdown"
+    indexing_technique: "high_quality"
+    embedding_model:
+      provider: "openai"
+      name: "text-embedding-3-small"
+    chunk_settings:
+      mode: "automatic"
+      max_tokens: 800
+      overlap_tokens: 100
+      separators: ["\n## ", "\n### ", "\n"]
+
+  - name: "Ops RAG - マニュアル"
+    description: "Sample Corp のマニュアル（VPN セットアップ・経費精算・オンボーディング）"
+    data_path: "data/sample_manuals/*.md"
+    data_format: "markdown"
+    indexing_technique: "high_quality"
+    embedding_model:
+      provider: "openai"
+      name: "text-embedding-3-small"
+    chunk_settings:
+      mode: "automatic"
+      max_tokens: 1000
+      overlap_tokens: 150
+      # v0.1（このバージョン）：Markdown のまま投入
+      # v0.2 で予定：weasyprint で PDF 化 + experiments/multimodal_rag.py の図表検索を統合
+
+retrieval_settings:
+  top_k: 3
+  score_threshold: 0.5
+  rerank_enabled: false
+  # 将来：rerank_model: "cohere/rerank-multilingual-v3"
+
+# 注意事項：
+# - text-embedding-3-small は OpenAI ライセンスのため、Anthropic 単独で運用するなら voyage-3 等への切替を検討
+# - Weaviate のスキーマは Dify 起動時に自動生成
+# - 既存 Knowledge を再作成すると、Dify アプリの環境変数（KNOWLEDGE_*_ID）も更新が必要

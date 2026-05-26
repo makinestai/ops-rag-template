@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Dify volumes
+docker/volumes/
+
+# Dify ローカル実 UUID 埋め込み版（環境依存、git 管理外）
+dify/workflow.local.yml
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Logs
+*.log
+logs/
+
+# Credentials
+credentials.json
+secrets.json
+*.pem
+*.key
+
+# Evaluation results（baseline 以外は除外）
+evaluation/results/*.json
+!evaluation/results/baseline_*.json
+
+# Generated PDF previews
+data/sample_manuals/*_preview/
+
+# Test outputs
+/tmp/
+test_outputs/

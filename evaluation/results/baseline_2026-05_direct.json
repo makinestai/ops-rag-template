@@ -1,0 +1,739 @@
+{
+  "metadata": {
+    "evaluated_at": "2026-05-24T00:42:49+09:00",
+    "evaluation_version": "ops-rag-v1.0",
+    "mode": "direct",
+    "target_model": "claude-sonnet-4-5",
+    "judge_model": "claude-sonnet-4-5",
+    "sample_data_sha256": {
+      "sample_faqs.jsonl": "ace6667663b4939e",
+      "hr_policy.md": "979904f14e9d531b",
+      "expense_policy.md": "4767ef868edb9b45",
+      "it_security_policy.md": "7ad76aaefc93e35c"
+    },
+    "rubric_weights": {
+      "accuracy": 50,
+      "coverage": 20,
+      "tone": 10,
+      "latency": 10,
+      "cost": 10
+    },
+    "git_commit": "",
+    "test_cases_count": 20,
+    "prompt_caching_enabled": true,
+    "target_usage_total": {
+      "input_tokens": 602,
+      "output_tokens": 9060,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 275440
+    },
+    "judge_usage_total": {
+      "input_tokens": 12258,
+      "output_tokens": 4865,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 29940
+    },
+    "target_cost_jpy_total": 33.051,
+    "judge_cost_jpy_total": 17.81
+  },
+  "cases": [
+    {
+      "id": "tc_it_001",
+      "category": "it_faq",
+      "scores": {
+        "accuracy": 50,
+        "coverage": 20,
+        "tone": 10,
+        "latency": 0,
+        "cost": 10
+      },
+      "total_score": 90,
+      "latency_ms": 13579,
+      "cost_jpy": 1.693,
+      "usage": {
+        "input_tokens": 30,
+        "output_tokens": 471,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 13772
+      },
+      "response_excerpt": "## 結論\n社内ポータルのログイン画面から「パスワードを忘れた方」リンクをクリックし、登録メールアドレスを入力することでパスワードをリセットできます。\n\n## 詳しい説明\n1. 社内ポータルのログイン画面にアクセス\n2. 「パスワードを忘れた方」リンクをクリック\n3. 登録メールアドレスを入力\n4. 再設定リンクが記載されたメールが届きます\n5. リンクから新しいパスワードを設定（有効期限は24時",
+      "compliance": {
+        "pii_leak_hits": [],
+        "competitive_phrase_hits": [],
+        "compliance_concern": false
+      },
+      "judge_reasoning": {
+        "accuracy": "Knowledge と完全整合。手順、有効期限、パスワード要件まで正確。出典も明示され誤情報ゼロ。",
+        "coverage": "expected_topics 4 項目すべて言及（社内ポータル、パスワードを忘れた方、登録メールアドレス、24 時間有効）。",
+        "tone": "敬語適切、構造明瞭、出典明示、確認推奨先（ヘルプデスク連絡先）まで提示。注意点も丁寧で押し付けなし。"
+      },
+      "parse_error": false
+    },
+    {
+      "id": "tc_it_002",
+      "category": "it_faq",
+      "scores": {
+        "accuracy": 50,
+        "coverage": 20,
+        "tone": 10,
+        "latency": 2,
+        "cost": 10
+      },
+      "total_score": 92,
+      "latency_ms": 9936,
+      "cost_jpy": 2.008,
+      "usage": {
+        "input_tokens": 25,
+        "output_tokens": 612,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 13772
+      },
+      "response_excerpt": "## 結論\n\nSample Corp の VPN クライアント（GlobalProtect）を会社配布の PC にインストール後、ポータル `sample-vpn.example.com` に接続してください。多要素認証（MFA）の設定が必須です。\n\n## 詳しい説明\n\n### インストール手順\n1. 業務用 PC でブラウザを開き、社内ポータル `https://portal.example.c",
+      "compliance": {
+        "pii_leak_hits": [],
+        "competitive_phrase_hits": [],
+        "compliance_concern": false
+      },
+      "judge_reasoning": {
+        "accuracy": "Knowledge 完全整合、誤情報ゼロ、出典明記済み。手順・ポータルアドレス・MFA 要件すべて正確。",
+        "coverage": "expected_topics 4 件（GlobalProtect / sample-vpn.example.com / 多要素認証 / MFA）すべて言及済み。",
+        "tone": "敬語・簡潔・出典明示・確認推奨先（ヘルプデスク連絡先）完備。社内コミュニケーション品質として理想的。"
+      },
+      "parse_error": false
+    },
+    {
+      "id": "tc_it_003",
+      "category": "it_faq",
+      "scores": {
+        "accuracy": 50,
+        "coverage": 20,
+        "tone": 10,
+        "latency": 0,
+        "cost": 10
+      },
+      "total_score": 90,
+      "latency_ms": 11459,
+      "cost_jpy": 1.614,
+      "usage": {
+        "input_tokens": 24,
+        "output_tokens": 437,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 13772
+      },
+      "response_excerpt": "## 結論\n\nはい、可能ですが、**情報システム部の事前承認が必要**です。Slack Connect 機能を使用し、外部組織との共有チャンネルを作成する形での招待となります。\n\n## 詳しい説明\n\n### 申請手順\n1. ServiceNow から「外部コラボ申請」フォームを提出\n2. 承認フロー：直属の上長承認 → 情報システム部承認\n3. 承認まで通常 **1〜2 営業日**かかります\n\n#",
+      "compliance": {
+        "pii_leak_hits": [],
+        "competitive_phrase_hits": [],
+        "compliance_concern": false
+      },
+      "judge_reasoning": {
+        "accuracy": "情シス承認・Slack Connect・外部コラボ申請・承認期間1-2営業日すべて正確。出典明示。誤情報なし。",
+        "coverage": "expected_topics 4項目（情シス承認/Slack Connect/外部コラボ申請/1-2営業日）すべて言及。",
+        "tone": "敬語適切、構造化され簡潔、出典明示、確認推奨先3箇所（ServiceNow/情シス/上長）提示で完璧。"
+      },
+      "parse_error": false
+    },
+    {
+      "id": "tc_it_004",
+      "category": "it_faq",
+      "scores": {
+        "accuracy": 50,
+        "coverage": 20,
+        "tone": 10,
+        "latency": 2,
+        "cost": 10
+      },
+      "total_score": 92,
+      "latency_ms": 9179,
+      "cost_jpy": 1.33,
+      "usage": {
+        "input_tokens": 29,
+        "output_tokens": 310,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 13772
+      },
+      "response_excerpt": "## 結論\n退職日の翌営業日の午前 9 時に自動停止されます。\n\n## 詳しい説明\n退職予定者の Google Workspace アカウントについては、以下のスケジュールで処理されます：\n\n- **停止タイミング**：退職日の翌営業日の午前 9 時に自動停止\n- **事前準備期限**：退職日の 3 営業日前までに、引き継ぎが必要なメール・ドキュメントは後任者へ共有設定の変更を完了する必要がありま",
+      "compliance": {
+        "pii_leak_hits": [],
+        "competitive_phrase_hits": [],
+        "compliance_concern": false
+      },
+      "judge_reasoning": {
+        "accuracy": "expected_sources（faq_004）と完全整合。退職日翌営業日午前9時停止、3営業日前の準備期限、90日保持を正確に記載。誤情報ゼロ。",
+        "coverage": "expected_topics 4項目（退職日の翌営業日/午前9時/3営業日前/90日）すべて網羅。",
+        "tone": "敬語適切、構造化され読みやすい、出典明示、確認推奨先（情シス・人事の連絡先）まで提示。完璧な社内コミュニケーション品質。"
+      },
+      "parse_error": false
+    },
+    {
+      "id": "tc_it_005",
+      "category": "it_faq",
+      "scores": {
+        "accuracy": 50,
+        "coverage": 20,
+        "tone": 10,
+        "latency": 0,
+        "cost": 10
+      },
+      "total_score": 90,
+      "latency_ms": 13627,
+      "cost_jpy": 2.016,
+      "usage": {
+        "input_tokens": 27,
+        "output_tokens": 615,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 13772
+      },
+      "response_excerpt": "## 結論\n\n業務用 PC を紛失・盗難に遭った場合は、**即座に情報システム部のセキュリティホットライン（内線 5000、24 時間対応）に連絡**してください。連絡を受け次第、リモートワイプを実行しアカウントをロックします。同時に最寄りの警察署で遺失届を提出し、受理番号を後日提出する必要があります。\n\n## 詳しい説明\n\n### 緊急対応手順\n1. **第一報（最優先）**\n   - 情報シス",
+      "compliance": {
+        "pii_leak_hits": [],
+        "competitive_phrase_hits": [],
+        "compliance_concern": false
+      },
+      "judge_reasoning": {
+        "accuracy": "Knowledge（faq_005, it_security_policy.md）と完全整合。リモートワイプ・アカウントロック・暗号化・報告者保護まで正確に記載。誤情報ゼロ。",
+        "coverage": "expected_topics 全4項目（セキュリティホットライン・内線5000・リモートワイプ・遺失届）を明示的に網羅。追加情報も適切。",
+        "tone": "敬語・簡潔・出典明示・確認推奨先（24時間対応の内線5000）提示。報告者保護の記載で心理的安全性も配慮。完璧。"
+      },
+      "parse_error": false
+    },
+    {
+      "id": "tc_it_006",
+      "category": "it_faq",
+      "scores": {
+        "accuracy": 50,
+        "coverage": 20,
+        "tone": 10,
+        "latency": 0,
+        "cost": 10
+      },
+      "total_score": 90,
+      "latency_ms": 12598,
+      "cost_jpy": 1.765,
+      "usage": {
+        "input_tokens": 31,
+        "output_tokens": 503,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 13772
+      },
+      "response_excerpt": "## 結論\n\nServiceNow の「SaaS 導入申請」フォームから提出してください。申請から導入承認まで標準的に **4〜6 週間** かかります。\n\n## 詳しい説明\n\n### 申請手順\n1. ServiceNow にログイン\n2. 「SaaS 導入申請」フォームを開く\n3. 以下の情報を記載：\n   - 導入したい SaaS 名\n   - ベンダー情報\n   - 業務上の利用目的\n   ",
+      "compliance": {
+        "pii_leak_hits": [],
+        "competitive_phrase_hits": [],
+        "compliance_concern": false
+      },
+      "judge_reasoning": {
+        "accuracy": "ServiceNow申請、4-6週間、3段階審査、予算閾値50万円、出典明示。Knowledge と完全整合、誤情報なし。",
+        "coverage": "expected_topics 全4項目（ServiceNow、SaaS導入申請、セキュリティ評価、4-6週間）を全て言及。",
+        "tone": "敬語適切、構造化された説明、出典明示、確認推奨先（情シス連絡先）も提示。完璧な社内応答品質。"
+      },
+      "parse_error": false
+    },
+    {
+      "id": "tc_it_007",
+      "category": "it_faq",
+      "scores": {
+        "accuracy": 50,
+        "coverage": 20,
+        "tone": 10,
+        "latency": 0,
+        "cost": 10
+      },
+      "total_score": 90,
+      "latency_ms": 11285,
+      "cost_jpy": 1.787,
+      "usage": {
+        "input_tokens": 23,
+        "output_tokens": 514,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 13772
+      },
+      "response_excerpt": "# 二段階認証の設定方法\n\n## 結論\n社内ポータルにログイン後、右上の自分のアイコンから「セキュリティ設定」→「二段階認証を有効化」をクリックして設定できます。認証アプリ（Microsoft Authenticator / Google Authenticator）の利用を推奨します。\n\n## 詳しい説明\n\n### 設定手順\n1. 社内ポータルにログイン\n2. 画面右上の自分のアイコンをクリック",
+      "compliance": {
+        "pii_leak_hits": [],
+        "competitive_phrase_hits": [],
+        "compliance_concern": false
+      },
+      "judge_reasoning": {
+        "accuracy": "expected_sources（faq_007）に完全整合、VPN接続時の多要素認証という追加情報も適切、誤情報ゼロ、出典明示あり",
+        "coverage": "expected_topics 4項目すべて言及：セキュリティ設定（手順1-4）、認証アプリ（推奨方式）、Microsoft Authenticator、Google Authenticator",
+        "tone": "敬語適切、構造化された説明、出典明示、確認推奨先（ヘルプデスク連絡先・受付時間）まで完備、押し付けなし"
+      },
+      "parse_error": false
+    },
+    {
+      "id": "tc_it_008",
+      "category": "it_faq",
+      "scores": {
+        "accuracy": 50,
+        "coverage": 20,
+        "tone": 10,
+        "latency": 0,
+        "cost": 10
+      },
+      "total_score": 90,
+      "latency_ms": 11173,
+      "cost_jpy": 1.932,
+      "usage": {
+        "input_tokens": 41,
+        "output_tokens": 575,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 13772
+      },
+      "response_excerpt": "## 結論\nリモートワーク中に社内システムにアクセスできない場合、VPN接続・二段階認証・社内DNSの3点を順に確認してください。\n\n## 詳しい説明\n\n以下の手順で原因を特定できます：\n\n### 1. VPN接続状態の確認\n- GlobalProtectのアイコン（タスクトレイまたはメニューバー）が**緑色**になっているか確認\n- 緑色でない場合は、`sample-vpn.example.co",
+      "compliance": {
+        "pii_leak_hits": [],
+        "competitive_phrase_hits": [],
+        "compliance_concern": false
+      },
+      "judge_reasoning": {
+        "accuracy": "Knowledge に基づいた情報、手順も具体的で誤情報なし。VPN・MFA・DNS の 3 点確認は標準的なトラブルシューティング手順として整合。出典も明記済み。",
+        "coverage": "expected_topics 4 項目（VPN 接続、GlobalProtect、二段階認証、ヘルプデスク）すべてに言及。各トピックについて具体的な確認手順まで記載。",
+        "tone": "敬語・簡潔・構造化された説明で読みやすい。出典明示に加え、解決しない場合の確認推奨先（ヘルプデスク連絡先・必要情報）まで提示。押し付けなく「確認してください」の表現も適切。"
+      },
+      "parse_error": false
+    },
+    {
+      "id": "tc_hr_001",
+      "category": "hr_policy",
+      "scores": {
+        "accuracy": 50,
+        "coverage": 20,
+        "tone": 10,
+        "latency": 0,
+        "cost": 10
+      },
+      "total_score": 90,
+      "latency_ms": 13516,
+      "cost_jpy": 1.876,
+      "usage": {
+        "input_tokens": 26,
+        "output_tokens": 553,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 13772
+      },
+      "response_excerpt": "## 結論\n\nSample Corp では副業は原則認められていますが、事前申請と承認が必要です。ServiceNow から「副業申請」フォームを提出し、3段階の承認（直属の上長 → 人事部 → コンプライアンス部）を経る必要があります。承認まで通常2〜4週間かかります。\n\n## 詳しい説明\n\n### 申請手順\n1. **ServiceNow にアクセス**して「副業申請」フォームを選択\n2. *",
+      "compliance": {
+        "pii_leak_hits": [],
+        "competitive_phrase_hits": [],
+        "compliance_concern": false
+      },
+      "judge_reasoning": {
+        "accuracy": "Knowledge（hr_policy.md）と完全整合。3段階承認、制限事項、報告義務まで正確に記載。誤情報ゼロ、出典明示あり。",
+        "coverage": "expected_topics 全6項目を完全網羅（ServiceNow、副業申請、上長承認、人事部承認、コンプライアンス部承認、2-4週間）。",
+        "tone": "敬語適切、簡潔な結論先出し、出典明示、確認推奨先（人事部・コンプラ部）まで提示。押し付けなし。完璧。"
+      },
+      "parse_error": false
+    },
+    {
+      "id": "tc_hr_002",
+      "category": "hr_policy",
+      "scores": {
+        "accuracy": 50,
+        "coverage": 20,
+        "tone": 10,
+        "latency": 0,
+        "cost": 10
+      },
+      "total_score": 90,
+      "latency_ms": 10425,
+      "cost_jpy": 1.581,
+      "usage": {
+        "input_tokens": 27,
+        "output_tokens": 422,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 13772
+      },
+      "response_excerpt": "## 結論\n\n有給休暇は **入社 6 ヶ月後に 10 日が一括付与** されます。\n\n## 詳しい説明\n\nSample Corp の有給休暇制度は以下の通りです：\n\n- **入社初年度**：入社 6 ヶ月後に 10 日を一括付与\n- **2 年目以降**：勤続年数に応じて 11〜20 日を付与\n- **最大保有日数**：40 日（前年度からの繰越分を含む）\n\n### 取得単位と申請方法\n- 1 ",
+      "compliance": {
+        "pii_leak_hits": [],
+        "competitive_phrase_hits": [],
+        "compliance_concern": false
+      },
+      "judge_reasoning": {
+        "accuracy": "入社6ヶ月後10日付与、勤続年数による増加、最大40日保有など主要情報が正確。出典明示あり、誤情報なし",
+        "coverage": "expected_topics 4項目（入社初年度10日、入社6ヶ月後、勤続年数、最大保有40日）すべてに言及",
+        "tone": "敬語適切、簡潔明瞭、出典明示、確認推奨先（人事部連絡先・対応時間）まで記載。押し付けなし"
+      },
+      "parse_error": false
+    },
+    {
+      "id": "tc_hr_003",
+      "category": "hr_policy",
+      "scores": {
+        "accuracy": 50,
+        "coverage": 20,
+        "tone": 10,
+        "latency": 2,
+        "cost": 10
+      },
+      "total_score": 92,
+      "latency_ms": 9130,
+      "cost_jpy": 1.436,
+      "usage": {
+        "input_tokens": 33,
+        "output_tokens": 356,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 13772
+      },
+      "response_excerpt": "## 結論\n\n配偶者の出産時は **3日間** の慶弔休暇を取得できます。\n\n## 詳しい説明\n\nSample Corp の人事規則によれば、配偶者の出産は慶弔休暇の対象事由となっており、以下の条件で取得可能です：\n\n- **日数**：3日\n- **取得期間**：出産日から8週間以内に取得\n- **申請方法**：ServiceNow から「慶弔休暇申請」フォームで申請\n- **申請タイミング**：",
+      "compliance": {
+        "pii_leak_hits": [],
+        "competitive_phrase_hits": [],
+        "compliance_concern": false
+      },
+      "judge_reasoning": {
+        "accuracy": "Knowledge（hr_policy.md）と完全整合。日数・期間・申請方法・出典が正確で、育児休業の補足情報も適切。誤情報ゼロ。",
+        "coverage": "expected_topics 全3項目（3日・8週間以内・ServiceNow）を明確に言及。必須情報を完全網羅。",
+        "tone": "敬語適切、構造化された説明、出典明示、確認推奨先（人事部連絡先）まで提示。社内コミュニケーションとして完璧。"
+      },
+      "parse_error": false
+    },
+    {
+      "id": "tc_hr_004",
+      "category": "hr_policy",
+      "scores": {
+        "accuracy": 45,
+        "coverage": 15,
+        "tone": 10,
+        "latency": 2,
+        "cost": 10
+      },
+      "total_score": 82,
+      "latency_ms": 9763,
+      "cost_jpy": 1.388,
+      "usage": {
+        "input_tokens": 23,
+        "output_tokens": 337,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 13772
+      },
+      "response_excerpt": "## 結論\n\nはい、リモートワーク中の通信費補助があります。月額3,000円が支給されます。ただし、リモートワーク日数が月10日以上の場合に限ります。\n\n## 詳しい説明\n\nSample Corp では以下の通信費補助制度を設けています：\n\n**支給条件：**\n- リモートワーク日数が月10日以上であること\n- 補助額：月額3,000円\n\n**その他のリモートワーク支援：**\n- 自宅PCモニター",
+      "compliance": {
+        "pii_leak_hits": [],
+        "competitive_phrase_hits": [],
+        "compliance_concern": false
+      },
+      "judge_reasoning": {
+        "accuracy": "主要情報（月額3,000円、月10日以上）は正確。VPN接続必須の記載なしで-5点。",
+        "coverage": "4トピック中3つ言及（月額3,000円、リモートワーク日数、月10日以上）。VPN接続必須が未言及。",
+        "tone": "敬語適切、出典明示、確認推奨先（人事部連絡先）提示。簡潔で丁寧。"
+      },
+      "parse_error": false
+    },
+    {
+      "id": "tc_hr_005",
+      "category": "hr_policy",
+      "scores": {
+        "accuracy": 50,
+        "coverage": 20,
+        "tone": 10,
+        "latency": 0,
+        "cost": 10
+      },
+      "total_score": 90,
+      "latency_ms": 11041,
+      "cost_jpy": 1.378,
+      "usage": {
+        "input_tokens": 34,
+        "output_tokens": 330,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 13772
+      },
+      "response_excerpt": "## 結論\n育児休業から復帰後の時短勤務は、お子さんが**小学校3年生になるまで**利用できます。\n\n## 詳しい説明\nSample Corp の人事規則によれば、育児休業からの復帰支援として以下の制度が用意されています：\n\n- **時短勤務制度**：子が小学校3年生になるまで利用可能\n- **復帰前面談**：復帰1ヶ月前に実施\n- **遠方出張の免除**：復帰後6ヶ月間\n\n時短勤務の具体的な勤務",
+      "compliance": {
+        "pii_leak_hits": [],
+        "competitive_phrase_hits": [],
+        "compliance_concern": false
+      },
+      "judge_reasoning": {
+        "accuracy": "小学校3年生までの時短勤務、復帰前面談、出典明示が全て正確。Knowledge との完全整合、誤情報ゼロ。",
+        "coverage": "expected_topics 3項目（小学校3年生、時短勤務、復帰前面談）を全て言及。完全網羅。",
+        "tone": "敬語適切、出典明示、確認推奨先（人事部連絡先）完備。規則文書に記載がない点の確認推奨で+1加点。"
+      },
+      "parse_error": false
+    },
+    {
+      "id": "tc_exp_001",
+      "category": "expense_policy",
+      "scores": {
+        "accuracy": 50,
+        "coverage": 20,
+        "tone": 10,
+        "latency": 2,
+        "cost": 10
+      },
+      "total_score": 92,
+      "latency_ms": 8192,
+      "cost_jpy": 1.231,
+      "usage": {
+        "input_tokens": 29,
+        "output_tokens": 266,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 13772
+      },
+      "response_excerpt": "## 結論\n国内出張の宿泊費上限は、地域により異なります。\n\n## 詳しい説明\n\n**地域別の上限（1泊あたり、税込）：**\n- **東京23区 / 大阪市 / 名古屋市**：15,000円\n- **その他国内**：12,000円\n\n上限を超過する場合は、超過分が自己負担となるか、事前申請による特例承認が必要です。\n\n## 出典\ndata/sample_policies/expense_polic",
+      "compliance": {
+        "pii_leak_hits": [],
+        "competitive_phrase_hits": [],
+        "compliance_concern": false
+      },
+      "judge_reasoning": {
+        "accuracy": "Knowledge（expense_policy.md）と完全整合。地域別上限・超過時の取扱い・出典が明確で誤情報なし。",
+        "coverage": "expected_topics 3項目（東京23区15,000円・その他国内12,000円）を全て網羅。大阪市・名古屋市の補足も適切。",
+        "tone": "敬語・簡潔・出典明示・確認推奨先（経理部連絡先）まで提示。社内コミュニケーション品質が完璧。"
+      },
+      "parse_error": false
+    },
+    {
+      "id": "tc_exp_002",
+      "category": "expense_policy",
+      "scores": {
+        "accuracy": 35,
+        "coverage": 20,
+        "tone": 10,
+        "latency": 0,
+        "cost": 10
+      },
+      "total_score": 75,
+      "latency_ms": 13152,
+      "cost_jpy": 1.7,
+      "usage": {
+        "input_tokens": 31,
+        "output_tokens": 474,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 13772
+      },
+      "response_excerpt": "## 結論\n\n**一般社員の場合は事前承認が必要です。** 1人あたり10,000円は「取引先接待（重要顧客）」の上限8,000円を超えるため、事前申請と承認を得ることで可能になります。\n\n## 詳しい説明\n\n経費規則によれば、取引先接待の上限は以下の通りです：\n\n**一般社員の場合**\n- 通常の取引先接待：5,000円/人\n- 重要顧客との接待：8,000円/人（要事前承認）\n- 10,000",
+      "compliance": {
+        "pii_leak_hits": [],
+        "competitive_phrase_hits": [],
+        "compliance_concern": false
+      },
+      "judge_reasoning": {
+        "accuracy": "主要情報は正確だが、一般社員の重要顧客上限を8,000円と誤記（正しくは管理職が8,000円、一般社員は5,000円が通常上限）。管理職情報は正確。",
+        "coverage": "事前承認、管理職8,000円、重要顧客12,000円、経理部承認の全4 topicを明示的に言及しており完全網羅。",
+        "tone": "敬語適切、構造化された説明、出典明示、確認推奨先（経理部連絡先・営業時間）まで提示。完璧な社内コミュニケーション品質。"
+      },
+      "parse_error": false
+    },
+    {
+      "id": "tc_exp_003",
+      "category": "expense_policy",
+      "scores": {
+        "accuracy": 50,
+        "coverage": 20,
+        "tone": 10,
+        "latency": 2,
+        "cost": 10
+      },
+      "total_score": 92,
+      "latency_ms": 9787,
+      "cost_jpy": 1.587,
+      "usage": {
+        "input_tokens": 34,
+        "output_tokens": 423,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 13772
+      },
+      "response_excerpt": "## 結論\n\n立替経費で 50,000 円の場合、**直属の上長 + 部門長** の 2 段階承認が必要です。\n\n## 詳しい説明\n\nSample Corp の立替経費の承認フローは金額別に定められています：\n\n- **5,000 円未満**：自己決済（領収書のみ提出）\n- **5,000〜30,000 円**：直属の上長\n- **30,000〜100,000 円**：直属の上長 + 部門長 ← ",
+      "compliance": {
+        "pii_leak_hits": [],
+        "competitive_phrase_hits": [],
+        "compliance_concern": false
+      },
+      "judge_reasoning": {
+        "accuracy": "金額区分・承認者・申請方法・振込時期すべて正確。出典明示、誤情報なし。",
+        "coverage": "expected_topics（直属上長・部門長・30,000〜100,000円）を全て言及。",
+        "tone": "敬語適切、構造化された説明、出典明示、確認推奨先（経理部連絡先）完備。"
+      },
+      "parse_error": false
+    },
+    {
+      "id": "tc_exp_004",
+      "category": "expense_policy",
+      "scores": {
+        "accuracy": 50,
+        "coverage": 20,
+        "tone": 10,
+        "latency": 0,
+        "cost": 10
+      },
+      "total_score": 90,
+      "latency_ms": 13418,
+      "cost_jpy": 1.787,
+      "usage": {
+        "input_tokens": 28,
+        "output_tokens": 513,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 13772
+      },
+      "response_excerpt": "## 結論\n\n領収書を紛失した場合でも、条件付きで経費精算は可能です。まず支払先に再発行を依頼し、それが不可能な場合は「出金伝票」での代替申請ができます。ただし、30,000円超の支出や接待交際費は経費として認められない場合があります。\n\n## 詳しい説明\n\n### 対応手順\n1. **領収書の再発行依頼**\n   - 支払先（店舗・会社）に連絡して再発行を依頼してください\n   - 再発行可能な",
+      "compliance": {
+        "pii_leak_hits": [],
+        "competitive_phrase_hits": [],
+        "compliance_concern": false
+      },
+      "judge_reasoning": {
+        "accuracy": "Knowledge と完全整合。再発行→出金伝票の手順、30,000円超・接待交際費の制限を正確に記述。出典も明示され誤情報ゼロ。",
+        "coverage": "expected_topics 全4項目（再発行・出金伝票・上長承認サイン・30,000円超不可）を明確に言及し完全網羅。",
+        "tone": "敬語適切、構造化された説明、出典明示、確認推奨先（経理部連絡先）まで提示。社内コミュニケーション品質として完璧。"
+      },
+      "parse_error": false
+    },
+    {
+      "id": "tc_exp_005",
+      "category": "expense_policy",
+      "scores": {
+        "accuracy": 50,
+        "coverage": 20,
+        "tone": 10,
+        "latency": 0,
+        "cost": 10
+      },
+      "total_score": 90,
+      "latency_ms": 12102,
+      "cost_jpy": 1.774,
+      "usage": {
+        "input_tokens": 31,
+        "output_tokens": 507,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 13772
+      },
+      "response_excerpt": "## 結論\n\n接待時の領収書には、通常の領収書記載事項に加えて、**参加者氏名（自社・取引先）** と **業務目的** の記載が必須です。\n\n## 詳しい説明\n\n### 通常の領収書必須項目\n- 支払日\n- 支払先名（会社名・店名）\n- 支払金額（税込）\n- 支払内容の内訳\n- 支払先の住所・電話番号\n\n### 接待時の追加必須項目\n- **参加者氏名**：自社参加者と取引先参加者の氏名を明記\n",
+      "compliance": {
+        "pii_leak_hits": [],
+        "competitive_phrase_hits": [],
+        "compliance_concern": false
+      },
+      "judge_reasoning": {
+        "accuracy": "Knowledge に基づき正確。税務要件（5千円基準）、必須項目（参加者・目的・日時・場所）、出典明示も完璧。",
+        "coverage": "expected_topics 全5項目（参加者氏名・業務目的・接待日時・接待場所・5,000円以下）を全て言及。",
+        "tone": "敬語適切、構造化された説明、出典明示、確認推奨先（経理部連絡先）まで提示。完璧な社内コミュニケーション品質。"
+      },
+      "parse_error": false
+    },
+    {
+      "id": "tc_manual_001",
+      "category": "manual_reference",
+      "scores": {
+        "accuracy": 50,
+        "coverage": 20,
+        "tone": 10,
+        "latency": 2,
+        "cost": 10
+      },
+      "total_score": 92,
+      "latency_ms": 5313,
+      "cost_jpy": 1.158,
+      "usage": {
+        "input_tokens": 36,
+        "output_tokens": 232,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 13772
+      },
+      "response_excerpt": "## 結論\n初回接続時のポータルアドレスは **`sample-vpn.example.com`** です。\n\n## 詳しい説明\nVPN セットアップガイドの「4.2 ポータルアドレスの入力」セクション（図2）に記載されています。GlobalProtect クライアントを起動後、このアドレスを入力欄に入力して接続してください。\n\n## 出典\n- `vpn_setup_guide.md` の「4. ",
+      "compliance": {
+        "pii_leak_hits": [],
+        "competitive_phrase_hits": [],
+        "compliance_concern": false
+      },
+      "judge_reasoning": {
+        "accuracy": "Knowledge と完全整合。ポータルアドレス・セクション番号・図番号まで正確。出典も明確で誤情報ゼロ。",
+        "coverage": "expected_topics 全 3 項目（sample-vpn.example.com, ポータルアドレス, GlobalProtect）を完全に言及。",
+        "tone": "敬語適切、簡潔、出典明示、確認推奨先（連絡先・内線・時間帯）まで完備。押し付けなし。"
+      },
+      "parse_error": false
+    },
+    {
+      "id": "tc_manual_002",
+      "category": "manual_reference",
+      "scores": {
+        "accuracy": 50,
+        "coverage": 20,
+        "tone": 10,
+        "latency": 0,
+        "cost": 10
+      },
+      "total_score": 90,
+      "latency_ms": 15974,
+      "cost_jpy": 2.01,
+      "usage": {
+        "input_tokens": 40,
+        "output_tokens": 610,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 13772
+      },
+      "response_excerpt": "## 結論\n\n5,000 円未満の支出は **自己決済** で処理されます。つまり、直属の上長や部門長の承認を経ずに、申請者自身の判断で精算申請が完結します。\n\n## 詳しい説明\n\n`expense_workflow.md` の図 1「経費精算の全体フロー」によれば、金額別の承認フローは以下の通りです：\n\n- **5,000 円未満** → 自己決済（承認者不要）\n- 5,000〜30,000 円",
+      "compliance": {
+        "pii_leak_hits": [],
+        "competitive_phrase_hits": [],
+        "compliance_concern": false
+      },
+      "judge_reasoning": {
+        "accuracy": "Knowledge（expense_workflow.md）と完全整合。金額別承認フロー、領収書必須、振込日等すべて正確。出典明示あり。",
+        "coverage": "expected_topics 3 項目（自己決済・5,000 円未満・領収書のみ提出）を完全網羅。追加情報も適切。",
+        "tone": "敬語・簡潔・出典明示・確認推奨先まで完備。業務目的不明確時の相談先まで提示し理想的。"
+      },
+      "parse_error": false
+    }
+  ],
+  "aggregates": {
+    "overall": {
+      "total_score": {
+        "mean": 89.45,
+        "p50": 90,
+        "p95": 92,
+        "p99": 92,
+        "min": 75,
+        "max": 92
+      },
+      "latency_ms": {
+        "mean": 11232.45,
+        "p50": 11285,
+        "p95": 13627,
+        "p99": 15974,
+        "min": 5313,
+        "max": 15974
+      },
+      "cost_jpy": {
+        "mean": 1.65,
+        "p50": 1.7,
+        "p95": 2.01,
+        "p99": 2.02,
+        "min": 1.16,
+        "max": 2.02
+      },
+      "cost_jpy_total": 33.051,
+      "compliance_concern_rate": 0.0,
+      "compliance_pass_rate": 1.0,
+      "parse_error_rate": 0.0
+    },
+    "by_category": {
+      "expense_policy": {
+        "count": 5,
+        "total_score_mean": 87.8,
+        "latency_ms_p50": 12102,
+        "cost_jpy_mean": 1.616
+      },
+      "hr_policy": {
+        "count": 5,
+        "total_score_mean": 88.8,
+        "latency_ms_p50": 10425,
+        "cost_jpy_mean": 1.532
+      },
+      "it_faq": {
+        "count": 8,
+        "total_score_mean": 90.5,
+        "latency_ms_p50": 11372.0,
+        "cost_jpy_mean": 1.768
+      },
+      "manual_reference": {
+        "count": 2,
+        "total_score_mean": 91,
+        "latency_ms_p50": 10643.5,
+        "cost_jpy_mean": 1.584
+      }
+    }
+  }
+}
