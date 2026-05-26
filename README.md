@@ -131,7 +131,7 @@ Claude Sonnet 4.5 が、引用付きで応答を組み立てる
 
 「Dify を選ぶといくら払うのか」を可視化した結果、**品質はほぼ同等、速度とコストだけ 1.5-2.4 倍**。Dify は「規模に強い設計」を買うための支払いであって、品質を上げるための支払いではない。
 
-詳しい解説：Zenn 記事「[【Dify vs 素の Claude】社内問い合わせ AI を 20 ケースで測り比べた — ノーコード抽象化の overhead は ¥2.26 / +6.51 秒だった](https://zenn.dev/makinestai/articles/dify-vs-claude-ops-rag-20-cases)」
+詳しい解説：Zenn 記事「[Dify で社内問い合わせ AI を作ってみた — 情シス・人事・経費の質問に答える 5 つの Knowledge](https://zenn.dev/makinestai/articles/dify-vs-claude-ops-rag-20-cases)」
 生データ：[`evaluation/results/baseline_2026-05_direct.json`](evaluation/results/baseline_2026-05_direct.json) / [`baseline_2026-05_dify.json`](evaluation/results/baseline_2026-05_dify.json)
 A vs B 比較：[`evaluation/results/comparison_2026-05.md`](evaluation/results/comparison_2026-05.md)
 
